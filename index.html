@@ -300,7 +300,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 </div></section>
 <section id="esep"><div class="wrap">
   <h2>Бағаны түсірмей тұрып, лотты есептеңіз</h2>
-  <p class="lead">Жаңа бастағандар жеткізушінің бағасын білмей тұрып бағаны төмендетеді де, шығынға кіреді. Сандарды енгізіп, лоттан не қалатынын көріңіз.</p>
+  <p class="lead">Жаңа бастағандар жеткізушінің бағасын білмей тұрып бағаны төмендетеді де, шығынға батады. Сандарды енгізіп, лоттан не қалатынын көріңіз.</p>
   <div class="calc" id="calc">
     <div class="in">
       <label class="fld"><span>Сіз ұсынатын баға</span><div><input id="c-s" inputmode="numeric" autocomplete="off" value="1 000 000"><i>₸</i></div></label>
@@ -334,7 +334,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
     var b=document.querySelectorAll('.bar b');b[0].style.width=p/t*100+'%';b[1].style.width=d/t*100+'%';b[2].style.width=Math.max(r,0)/t*100+'%';
     if(!s)v='Алдымен ұсынатын бағаңызды жазыңыз.';
     else if(!p)v='Жеткізушінің бағасын сұрап біліп, осында жазыңыз.';
-    else if(r<0)v='Бұл бағамен шығынға кіресіз. Бағаны түсірмеңіз немесе басқа жеткізуші іздеңіз.';
+    else if(r<0)v='Бұл бағамен шығынға батасыз. Бағаны түсірмеңіз немесе басқа жеткізуші іздеңіз.';
     else if(m<10)v='Қалатын сома аз. Салық немесе күтпеген шығын оны түгел алып қоюы мүмкін.';
     else v='Есеп бойынша сома қалады. Енді лоттың мерзімі мен құжат талаптарын оқып шығыңыз.';
     $('c-v').textContent=v;
