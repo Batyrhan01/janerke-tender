@@ -48,7 +48,12 @@ header.top{position:sticky;top:0;z-index:300;background:var(--bg);border-bottom:
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
 .logo{font:600 23px/1 var(--h);color:var(--ink);text-decoration:none;white-space:nowrap}
 .logo span{font-weight:400}
-nav.menu{display:flex;gap:26px;align-items:center}
+.lang{display:flex;order:3;border:1px solid var(--muted);border-radius:var(--r);overflow:hidden;flex:none}
+.lang a{display:flex;align-items:center;justify-content:center;min-width:50px;height:44px;padding:0 9px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}
+.lang a:hover{background:var(--bg2)}
+.lang a[aria-current]{background:var(--ink);color:var(--on-ink)}
+.lang a:focus-visible{outline-offset:-4px}
+nav.menu{display:flex;gap:26px;align-items:center;margin-left:auto}
 nav.menu a:not(.btn){color:var(--ink);text-decoration:none;font-size:17px;font-weight:500;white-space:nowrap;padding:12px 0;border-bottom:2px solid transparent}
 nav.menu a:not(.btn):hover{border-color:var(--line)}
 nav.menu a[aria-current="page"]{border-color:var(--accent)!important}
@@ -223,7 +228,9 @@ legend{font-weight:700;font-size:20px;padding:0;margin-bottom:12px}
 .cf-dots button::after{width:9px;height:9px;border-radius:50%;background:#8B8E99;margin:0}
 .cf-dots button[aria-current="true"]::after{background:var(--ink)}
 
-@media(max-width:1000px){
+@media(max-width:1180px){
+  header.top .wrap{gap:12px}
+  .lang{order:0;margin-left:auto}
   .burger{display:block}
   nav.menu{position:fixed;inset:69px 0 0 0;background:var(--bg);flex-direction:column;align-items:stretch;padding:20px 24px 40px;gap:0;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s;overflow:auto}
   nav.menu.open{visibility:visible;opacity:1}
@@ -261,6 +268,7 @@ legend{font-weight:700;font-size:20px;padding:0;margin-bottom:12px}
   .fmt tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
   .fmt tbody th{grid-column:1/-1;padding:0;border:0;font-size:16px}
   .fmt td{padding:0;border:0}
+  .lang a{min-width:44px;padding:0 7px}
   .fmt .price{font-size:clamp(29px,9.4vw,38px)}
   .fmt td[data-l]::before{content:attr(data-l);display:block;font:700 18px/1.4 var(--b)}
   .fmt tr:last-child{border:0;grid-template-columns:1fr;gap:12px}
@@ -279,6 +287,7 @@ legend{font-weight:700;font-size:20px;padding:0;margin-bottom:12px}
 <a class="skip" href="#main">Мазмұнына өту</a>
 <header class="top"><div class="wrap">
   <a class="logo" href="#main">Жанерке <span>тендер</span></a>
+  <div class="lang" role="group" aria-label="Тіл / Язык"><a href="./" lang="kk" hreflang="kk" aria-current="true">ҚАЗ</a><a href="ru/" lang="ru" hreflang="ru">РУС</a></div>
   <button class="burger" type="button" aria-label="Мәзір" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   <nav class="menu" id="menu" aria-label="Негізгі мәзір"><a href="#esep">Есептеу</a><a href="#bagdarlama">Бағдарлама</a><a href="#baga">Бағасы</a><a href="#kateler">Қателер</a><a href="#zhanerke">Жанерке</a><a href="#suraktar">Сұрақтар</a><a class="btn" href="https://wa.me/77000911995?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%2C%20%D0%96%D0%B0%D0%BD%D0%B5%D1%80%D0%BA%D0%B5!%20%D0%A2%D0%B5%D0%B3%D1%96%D0%BD%20%D0%BA%D0%B5%D2%A3%D0%B5%D1%81%D0%BA%D0%B5%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96." target="_blank" rel="noopener">Тегін кеңес</a></nav>
 </div></header>
@@ -287,7 +296,11 @@ legend{font-weight:700;font-size:20px;padding:0;margin-bottom:12px}
 function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
 b.addEventListener('click',function(){set(!m.classList.contains('open'))});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+var K='jt-pos',S=function(){return [].slice.call(document.querySelectorAll('main>section'))};
+document.querySelectorAll('.lang a').forEach(function(a){a.addEventListener('click',function(){var y=S().map(function(s){return s.getBoundingClientRect().top}),i=-1;y.forEach(function(t,n){if(t<=90)i=n});try{sessionStorage.setItem(K,JSON.stringify([i,i<0?0:(90-y[i])/S()[i].offsetHeight]))}catch(e){}})});
+window.addEventListener('load',function(){try{var v=JSON.parse(sessionStorage.getItem(K));sessionStorage.removeItem(K);if(v&&v[0]>=0&&S()[v[0]]){var s=S()[v[0]];window.scrollTo({top:s.getBoundingClientRect().top+scrollY-90+v[1]*s.offsetHeight,behavior:'instant'})}}catch(e){}});
+})();
 </script>
 <main id="main">
 <section class="hero"><div class="wrap">
